@@ -100,13 +100,13 @@ public class Distance {
 //    }
 
     public static CalcMessageBuilder execute(BlockPosition pos1, BlockPosition pos2) {
-        double dist = Math.sqrt(Math.pow(pos1.toVector().getBlockX()-pos2.toVector().getBlockX(), 2) + Math.pow(pos1.toVector().getBlockX()-pos2.toVector().getBlockZ(), 2));
+        double dist = Math.sqrt(Math.pow(pos1.toVector().getBlockX()-pos2.toVector().getBlockX(), 2) + Math.pow(pos1.toVector().getBlockZ()-pos2.toVector().getBlockZ(), 2));
         CalcMessageBuilder message = new CalcMessageBuilder().addString("Distance from ").addInput("X: "+pos1.toVector().getBlockX()+" Z: "+pos1.toVector().getBlockZ()).addString(" to ").addInput("X: "+pos2.toVector().getBlockX()+" Z: "+pos2.toVector().getBlockZ()).addString(": ").addResult(String.valueOf(nf.format(dist)));
         return message;
     }
 
     public static CalcMessageBuilder execute3d(BlockPosition pos1, BlockPosition pos2) {
-        double dist = Math.sqrt(Math.pow(pos1.toVector().getBlockX()-pos2.toVector().getBlockZ(), 2) + Math.pow(pos1.toVector().getBlockY()-pos2.toVector().getBlockY(), 2) + Math.pow(pos1.toVector().getBlockZ()-pos2.toVector().getBlockZ(), 2));
+        double dist = Math.sqrt(Math.pow(pos1.toVector().getBlockX()-pos2.toVector().getBlockX(), 2) + Math.pow(pos1.toVector().getBlockY()-pos2.toVector().getBlockY(), 2) + Math.pow(pos1.toVector().getBlockZ()-pos2.toVector().getBlockZ(), 2));
         CalcMessageBuilder message = new CalcMessageBuilder().addString("Distance from ").addInput("X: "+pos1.toVector().getBlockX()+" Y: "+pos1.toVector().getBlockY()+" Z: "+pos1.toVector().getBlockZ()).addString(" to ").addInput("X: "+pos2.toVector().getBlockX()+" Y: "+pos2.toVector().getBlockY()+" Z: "+pos2.toVector().getBlockZ()).addString(": ").addResult(String.valueOf(nf.format(dist)));
         return message;
     }

@@ -62,6 +62,13 @@ public class Variables {
                 y: player y coord
                 z: player z coord
                 health: player health
+                k: 1000
+                m: 1000000
+                beac: 164 (default)
+                beac4: 164
+                beac3: 83
+                beac2: 34
+                beac1: 9
                 """;
         return new CalcMessageBuilder(message);
     }
