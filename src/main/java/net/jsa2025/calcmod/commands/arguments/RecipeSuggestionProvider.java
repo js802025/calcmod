@@ -4,7 +4,9 @@ import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.server.MinecraftServer;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 
@@ -12,12 +14,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
-import net.minecraft.commands.CommandSourceStack;
 
-public class RecipeSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
+public class RecipeSuggestionProvider implements ServerOnlyCustomSuggestion {
     
     @Override
-    public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+    public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         // context.getSource().getWorld().getRecipeManager().keys().map(recipe -> {
         //     String item = recipe.getNamespace();
         //     if (item == null) {
@@ -29,10 +30,10 @@ public class RecipeSuggestionProvider implements SuggestionProvider<CommandSourc
 
         //     return item;
         // });
-        Collection<RecipeHolder<?>> recipeStream = context.getSource().getLevel().recipeAccess().getRecipes();
+        Collection<RecipeHolder<?>> recipeStream = server.getRecipeManager().getRecipes();
         recipeStream.forEach(recipe -> {
             if (!recipe.value().display().isEmpty()) {
-                String item = getFullPath(BuiltInRegistries.ITEM.getKey(recipe.value().display().get(0).result().resolveForFirstStack(SlotDisplayContext.fromLevel(context.getSource().getPlayer().level())).getItem()));
+                String item = getFullPath(BuiltInRegistries.ITEM.getKey(recipe.value().display().get(0).result().resolveForFirstStack(SlotDisplayContext.fromLevel(context.getSource().level())).getItem()));
                 if (item == null) {
                     return;
                 }

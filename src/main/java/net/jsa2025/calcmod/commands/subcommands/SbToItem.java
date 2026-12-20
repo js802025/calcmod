@@ -1,7 +1,7 @@
 package net.jsa2025.calcmod.commands.subcommands;
 
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -24,21 +24,21 @@ public class SbToItem {
     
     public static LiteralArgumentBuilder<FabricClientCommandSource> register(LiteralArgumentBuilder<FabricClientCommandSource> command) {
         command
-        .then(ClientCommands.literal("sbtoitem").then(ClientCommands.argument("numberofsbs", StringArgumentType.greedyString())
+        .then(ClientCommands.literal("sbtoitem").then(ClientCommands.argument("numberofsbs", StringArgument.greedyString())
         .executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofsbs"), 64);
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofsbs"), 64);
             CalcCommand.sendMessage(ctx.getSource(), message);
             return 1;
         }))
-        .then(ClientCommands.literal("16s").then(ClientCommands.argument("numberofsbs", StringArgumentType.greedyString())
+        .then(ClientCommands.literal("16s").then(ClientCommands.argument("numberofsbs", StringArgument.greedyString())
         .executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofsbs"), 16);
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofsbs"), 16);
             CalcCommand.sendMessage(ctx.getSource(), message);
             return 1;
         })))
-        .then(ClientCommands.literal("1s").then(ClientCommands.argument("numberofsbs", StringArgumentType.greedyString())
+        .then(ClientCommands.literal("1s").then(ClientCommands.argument("numberofsbs", StringArgument.greedyString())
         .executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofsbs"), 1);
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofsbs"), 1);
             CalcCommand.sendMessage(ctx.getSource(), message);
             return 1;
         })))
@@ -52,21 +52,21 @@ public class SbToItem {
 
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
-        .then(Commands.literal("sbtoitem").then(Commands.argument("numberofsbs", StringArgumentType.greedyString())
+        .then(Commands.literal("sbtoitem").then(Commands.argument("numberofsbs", StringArgument.greedyString())
         .executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofsbs"), 64);
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofsbs"), 64);
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         }))
-        .then(Commands.literal("16s").then(Commands.argument("numberofsbs", StringArgumentType.greedyString())
+        .then(Commands.literal("16s").then(Commands.argument("numberofsbs", StringArgument.greedyString())
         .executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofsbs"), 16);
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofsbs"), 16);
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         })))
-        .then(Commands.literal("1s").then(Commands.argument("numberofsbs", StringArgumentType.greedyString())
+        .then(Commands.literal("1s").then(Commands.argument("numberofsbs", StringArgument.greedyString())
         .executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofsbs"), 1);
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofsbs"), 1);
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         })))

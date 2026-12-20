@@ -1,7 +1,7 @@
 package net.jsa2025.calcmod.commands.subcommands;
 
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 
@@ -26,8 +26,8 @@ public class AllayStorage {
     
     public static LiteralArgumentBuilder<FabricClientCommandSource> register(LiteralArgumentBuilder<FabricClientCommandSource> command) {
         command
-        .then(ClientCommands.literal("allaystorage").then(ClientCommands.argument("itemsperhour", StringArgumentType.greedyString()).executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "itemsperhour"));
+        .then(ClientCommands.literal("allaystorage").then(ClientCommands.argument("itemsperhour", StringArgument.greedyString()).executes((ctx) -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "itemsperhour"));
             CalcCommand.sendMessage(ctx.getSource(), message);
             return 1;
         })).then(ClientCommands.literal("help").executes((ctx) -> {
@@ -40,8 +40,8 @@ public class AllayStorage {
     
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
-        .then(Commands.literal("allaystorage").then(Commands.argument("itemsperhour", StringArgumentType.greedyString()).executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "itemsperhour"));
+        .then(Commands.literal("allaystorage").then(Commands.argument("itemsperhour", StringArgument.greedyString()).executes((ctx) -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "itemsperhour"));
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         })).then(Commands.literal("help").executes((ctx) -> {

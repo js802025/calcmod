@@ -1,6 +1,6 @@
 package net.jsa2025.calcmod.commands.subcommands;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -22,21 +22,21 @@ public class Piglin {
         command
                 .then(ClientCommands.literal("barter")
                         .then(ClientCommands.literal("toitem")
-                        .then(ClientCommands.argument("gold", StringArgumentType.string())
-                                .then(ClientCommands.argument("item", StringArgumentType.string()).suggests(new CBarterSuggestionProvider())
+                        .then(ClientCommands.argument("gold", StringArgument.string())
+                                .then(ClientCommands.argument("item", StringArgument.string()).suggests(new CBarterSuggestionProvider())
                         .executes((ctx) -> {
-                            String gold = StringArgumentType.getString(ctx, "gold");
-                            String item = StringArgumentType.getString(ctx, "item");
+                            String gold = StringArgument.getString(ctx, "gold");
+                            String item = StringArgument.getString(ctx, "item");
                             CalcMessageBuilder message = executeToItems(ctx.getSource().getEntity(), gold, item);
                             CalcCommand.sendMessage(ctx.getSource(), message);
                             return 1;
                         }))))
                         .then(ClientCommands.literal("togold")
-                                .then(ClientCommands.argument("numberofitems", StringArgumentType.string())
-                                        .then(ClientCommands.argument("item", StringArgumentType.string()).suggests(new CBarterSuggestionProvider())
+                                .then(ClientCommands.argument("numberofitems", StringArgument.string())
+                                        .then(ClientCommands.argument("item", StringArgument.string()).suggests(new CBarterSuggestionProvider())
                                                 .executes((ctx) -> {
-                                                    String gold = StringArgumentType.getString(ctx, "numberofitems");
-                                                    String item = StringArgumentType.getString(ctx, "item");
+                                                    String gold = StringArgument.getString(ctx, "numberofitems");
+                                                    String item = StringArgument.getString(ctx, "item");
                                                     CalcMessageBuilder message = executeToGold(ctx.getSource().getEntity(), gold, item);
                                                     CalcCommand.sendMessage(ctx.getSource(), message);
                                                     return 1;
@@ -53,21 +53,21 @@ public class Piglin {
         command
                 .then(Commands.literal("barter")
                         .then(Commands.literal("toitem")
-                        .then(Commands.argument("gold", StringArgumentType.string())
-                                .then(Commands.argument("item", StringArgumentType.string()).suggests(new BarterSuggestionProvider())
+                        .then(Commands.argument("gold", StringArgument.string())
+                                .then(Commands.argument("item", StringArgument.string()).suggests(new BarterSuggestionProvider().toBrigadier())
                                         .executes((ctx) -> {
-                                            String gold = StringArgumentType.getString(ctx, "gold");
-                                            String item = StringArgumentType.getString(ctx, "item");
+                                            String gold = StringArgument.getString(ctx, "gold");
+                                            String item = StringArgument.getString(ctx, "item");
                                             CalcMessageBuilder message = executeToItems(ctx.getSource().getEntity(), gold, item);
                                             CalcCommand.sendMessageServer(ctx.getSource(), message);
                                             return 1;
                                         }))))
                         .then(Commands.literal("togold")
-                                .then(Commands.argument("numberofitems", StringArgumentType.string())
-                                        .then(Commands.argument("item", StringArgumentType.string()).suggests(new BarterSuggestionProvider())
+                                .then(Commands.argument("numberofitems", StringArgument.string())
+                                        .then(Commands.argument("item", StringArgument.string()).suggests(new BarterSuggestionProvider().toBrigadier())
                                                 .executes((ctx) -> {
-                                                    String gold = StringArgumentType.getString(ctx, "numberofitems");
-                                                    String item = StringArgumentType.getString(ctx, "item");
+                                                    String gold = StringArgument.getString(ctx, "numberofitems");
+                                                    String item = StringArgument.getString(ctx, "item");
                                                     CalcMessageBuilder message = executeToGold(ctx.getSource().getEntity(), gold, item);
                                                     CalcCommand.sendMessageServer(ctx.getSource(), message);
                                                     return 1;

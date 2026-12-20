@@ -4,13 +4,14 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.server.MinecraftServer;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 
-import net.minecraft.commands.CommandSourceStack;
 
-public class ContainerSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
+public class ContainerSuggestionProvider implements ServerOnlyCustomSuggestion {
     public static final Map<String, Integer> containers = Map.ofEntries(Map.entry("shulker_box", 27),
     Map.entry("chest", 27),
     Map.entry("barrel", 27),
@@ -27,7 +28,7 @@ public class ContainerSuggestionProvider implements SuggestionProvider<CommandSo
     );
     
     @Override
-    public CompletableFuture<Suggestions> getSuggestions(CommandContext context, SuggestionsBuilder builder) {
+    public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         // Map<String, Integer> containers = new HashMap<String, Integer>();
         // containers.put("shulker_box", 27);
         // containers.put("chest", 27);

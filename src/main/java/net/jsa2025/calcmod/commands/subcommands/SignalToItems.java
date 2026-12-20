@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.jsa2025.calcmod.commands.CalcCommand;
 import net.jsa2025.calcmod.commands.arguments.CContainerSuggestionProvider;
@@ -33,9 +33,9 @@ public class SignalToItems {
     public static LiteralArgumentBuilder<FabricClientCommandSource> register(LiteralArgumentBuilder<FabricClientCommandSource> command) {
         command
         .then(ClientCommands.literal("signaltoitems")
-        .then(ClientCommands.argument("container", StringArgumentType.string()).suggests(new CContainerSuggestionProvider())
-        .then(ClientCommands.argument("signal", StringArgumentType.greedyString()).executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "container"), StringArgumentType.getString(ctx, "signal"));
+        .then(ClientCommands.argument("container", StringArgument.string()).suggests(new CContainerSuggestionProvider())
+        .then(ClientCommands.argument("signal", StringArgument.greedyString()).executes((ctx) -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "container"), StringArgument.getString(ctx, "signal"));
             CalcCommand.sendMessage(ctx.getSource(), message);
             return 1;
         }))).then(ClientCommands.literal("help").executes(ctx -> {
@@ -50,9 +50,9 @@ public class SignalToItems {
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
         .then(Commands.literal("signaltoitems")
-        .then(Commands.argument("container", StringArgumentType.string()).suggests(new ContainerSuggestionProvider())
-        .then(Commands.argument("signal", StringArgumentType.greedyString()).executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "container"), StringArgumentType.getString(ctx, "signal"));
+        .then(Commands.argument("container", StringArgument.string()).suggests(new ContainerSuggestionProvider().toBrigadier())
+        .then(Commands.argument("signal", StringArgument.greedyString()).executes((ctx) -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "container"), StringArgument.getString(ctx, "signal"));
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         }))).then(Commands.literal("help").executes(ctx -> {

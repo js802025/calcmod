@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 
@@ -39,11 +39,11 @@ public class Custom {
     public static LiteralArgumentBuilder<FabricClientCommandSource> register(LiteralArgumentBuilder<FabricClientCommandSource> command) {
         command = command.then(ClientCommands.literal("custom")
                 .then(ClientCommands.literal("add")
-                .then(ClientCommands.argument("name", StringArgumentType.string())
-                        .then(ClientCommands.argument("function", StringArgumentType.greedyString())
+                .then(ClientCommands.argument("name", StringArgument.string())
+                        .then(ClientCommands.argument("function", StringArgument.greedyString())
                                 .executes((ctx) -> {
-                                    String function = StringArgumentType.getString(ctx, "function");
-                                    String name = StringArgumentType.getString(ctx, "name");
+                                    String function = StringArgument.getString(ctx, "function");
+                                    String name = StringArgument.getString(ctx, "name");
                                     CalcMessageBuilder messageBuilder;
                                     if (!Pattern.matches(".*\\d.*", name) && !parseEquationVariables(function).isEmpty() && !function.substring(function.indexOf('(') + 1).contains(name+"(")) {
                                         saveNewCommand(name, function);
@@ -68,19 +68,19 @@ public class Custom {
                                     return 0;
                                 }))
                         .then(ClientCommands.literal("remove")
-                                .then(ClientCommands.argument("name", StringArgumentType.greedyString()).suggests(new CCustomFunctionProvider())
+                                .then(ClientCommands.argument("name", StringArgument.greedyString()).suggests(new CCustomFunctionProvider())
                                 .executes(ctx -> {
-                                    String name = StringArgumentType.getString(ctx, "name");
+                                    String name = StringArgument.getString(ctx, "name");
                                     deleteCommand(name);
                                     CalcMessageBuilder messageBuilder = new CalcMessageBuilder("§cRemoved "+name+"§f");
                                     CalcCommand.sendMessage(ctx.getSource(), messageBuilder);
                                     return 0;
                                 })))
                                 .then(ClientCommands.literal("run")
-                                        .then(ClientCommands.argument("function", StringArgumentType.greedyString())
+                                        .then(ClientCommands.argument("function", StringArgument.greedyString())
                                                 .suggests(new CCustomFunctionProvider())
                                                 .executes((ctx) -> {
-                                                    String eqn = StringArgumentType.getString(ctx, "function");
+                                                    String eqn = StringArgument.getString(ctx, "function");
                                                     double result = CalcCommand.getParsedExpression(ctx.getSource().getEntity(), eqn);
                                                     CalcMessageBuilder messageBuilder = new CalcMessageBuilder(CalcMessageBuilder.MessageType.BASIC, new String[] {eqn}, new String[] {nf.format(result)});
                                                     CalcCommand.sendMessage(ctx.getSource(), messageBuilder);
@@ -101,11 +101,11 @@ public class Custom {
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command = command.then(Commands.literal("custom")
                 .then(Commands.literal("add")
-                        .then(Commands.argument("name", StringArgumentType.string())
-                                .then(Commands.argument("function", StringArgumentType.greedyString())
+                        .then(Commands.argument("name", StringArgument.string())
+                                .then(Commands.argument("function", StringArgument.greedyString())
                                         .executes((ctx) -> {
-                                            String function = StringArgumentType.getString(ctx, "function");
-                                            String name = StringArgumentType.getString(ctx, "name");
+                                            String function = StringArgument.getString(ctx, "function");
+                                            String name = StringArgument.getString(ctx, "name");
                                             CalcMessageBuilder messageBuilder;
                                             if (!Pattern.matches(".*\\d.*", name) && !parseEquationVariables(function).isEmpty() && !function.substring(function.indexOf('(') + 1).contains(name+"(")) {
                                                 saveNewCommand(name, function);
@@ -131,19 +131,19 @@ public class Custom {
                     return 0;
                 }))
                 .then(Commands.literal("remove")
-                        .then(Commands.argument("name", StringArgumentType.greedyString()).suggests(new CustomFunctionProvider())
+                        .then(Commands.argument("name", StringArgument.greedyString()).suggests(new CustomFunctionProvider().toBrigadier())
                                 .executes(ctx -> {
-                                    String name = StringArgumentType.getString(ctx, "name");
+                                    String name = StringArgument.getString(ctx, "name");
                                     deleteCommand(name);
                                     CalcMessageBuilder messageBuilder = new CalcMessageBuilder("§cRemoved "+name+"§f");
                                     CalcCommand.sendMessageServer(ctx.getSource(), messageBuilder);
                                     return 0;
                                 })))
                 .then(Commands.literal("run")
-                        .then(Commands.argument("function", StringArgumentType.greedyString())
-                                .suggests(new CustomFunctionProvider())
+                        .then(Commands.argument("function", StringArgument.greedyString())
+                                .suggests(new CustomFunctionProvider().toBrigadier())
                                 .executes((ctx) -> {
-                                    String eqn = StringArgumentType.getString(ctx, "function");
+                                    String eqn = StringArgument.getString(ctx, "function");
                                     double result = CalcCommand.getParsedExpression(ctx.getSource().getEntity(), eqn);
                                     CalcMessageBuilder messageBuilder = new CalcMessageBuilder(CalcMessageBuilder.MessageType.BASIC, new String[] {eqn}, new String[] {nf.format(result)});
                                     CalcCommand.sendMessageServer(ctx.getSource(), messageBuilder);

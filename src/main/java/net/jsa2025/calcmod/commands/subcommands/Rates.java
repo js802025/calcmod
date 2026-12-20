@@ -1,7 +1,7 @@
 package net.jsa2025.calcmod.commands.subcommands;
 
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -23,10 +23,10 @@ public class Rates {
     
     public static LiteralArgumentBuilder<FabricClientCommandSource> register(LiteralArgumentBuilder<FabricClientCommandSource> command) {
         command
-        .then(ClientCommands.literal("rates").then(ClientCommands.argument("numberofitems", StringArgumentType.string())
-        .then(ClientCommands.argument("time", StringArgumentType.greedyString())
+        .then(ClientCommands.literal("rates").then(ClientCommands.argument("numberofitems", StringArgument.string())
+        .then(ClientCommands.argument("time", StringArgument.greedyString())
         .executes(ctx -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofitems"), StringArgumentType.getString(ctx, "time"));
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofitems"), StringArgument.getString(ctx, "time"));
             CalcCommand.sendMessage(ctx.getSource(), message);
             return 1;
         })))
@@ -41,10 +41,10 @@ public class Rates {
 
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
-        .then(Commands.literal("rates").then(Commands.argument("numberofitems", StringArgumentType.string())
-        .then(Commands.argument("time", StringArgumentType.greedyString())
+        .then(Commands.literal("rates").then(Commands.argument("numberofitems", StringArgument.string())
+        .then(Commands.argument("time", StringArgument.greedyString())
         .executes(ctx -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "numberofitems"), StringArgumentType.getString(ctx, "time"));
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "numberofitems"), StringArgument.getString(ctx, "time"));
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         })))

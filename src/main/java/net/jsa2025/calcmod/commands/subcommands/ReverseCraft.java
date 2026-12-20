@@ -41,7 +41,7 @@ public class ReverseCraft {
 
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
-                .then(Commands.literal("craftinv").then(Commands.argument("item", IdentifierArgument.id()).suggests(new RecipeSuggestionProvider()).executes((ctx) -> {
+                .then(Commands.literal("craftinv").then(Commands.argument("item", IdentifierArgument.id()).suggests(new RecipeSuggestionProvider().toBrigadier()).executes((ctx) -> {
 //                    Identifier id = IdentifierArgument.getId(ctx, "item");
 //                    CalcMod.LOGGER.info("TEST"+ctx.getSource().getServer().getRecipeManager().getRecipes().stream().filter(val -> val.id().identifier().equals(id)).findFirst().get().value());
                     CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), IdentifierArgumentType.getRecipeArgument(ctx, "item"));

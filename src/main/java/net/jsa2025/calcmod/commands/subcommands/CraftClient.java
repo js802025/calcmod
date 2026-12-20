@@ -1,7 +1,7 @@
 package net.jsa2025.calcmod.commands.subcommands;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -15,7 +15,6 @@ import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.arguments.IdentifierArgument;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -34,16 +33,16 @@ public class CraftClient {
     public static LiteralArgumentBuilder<FabricClientCommandSource> register(LiteralArgumentBuilder<FabricClientCommandSource> command, CommandBuildContext registry) {
         command
                 .then(ClientCommands.literal("craft").then(ClientCommands.argument("item", IdentifierArgument.id()).suggests(new CRecipeSuggestionProvider())
-                                .then(ClientCommands.literal("depth").then( ClientCommands.argument("level", IntegerArgumentType.integer())
-                                        .then(ClientCommands.argument("amount", StringArgumentType.greedyString())
+                                .then(ClientCommands.literal("depth").then( ClientCommands.argument("level", IntegerArgument.integer())
+                                        .then(ClientCommands.argument("amount", StringArgument.greedyString())
                                                 .executes((ctx) -> {
-                                                    CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), IntegerArgumentType.getInteger(ctx, "level"), ctx.getSource().registryAccess());
+                                                    CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgument.getString(ctx, "amount"), IntegerArgument.getInteger(ctx, "level"));
                                                     CalcCommand.sendMessage(ctx.getSource(), message);
                                                     return 1;
                                                 })))
-                                ).then(ClientCommands.argument("amount", StringArgumentType.greedyString())
+                                ).then(ClientCommands.argument("amount", StringArgument.greedyString())
                                         .executes((ctx) -> {
-                                            CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), 1, ctx.getSource().registryAccess());
+                                            CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgument.getString(ctx, "amount"), 1);
                                             CalcCommand.sendMessage(ctx.getSource(), message);
                                             return 1;
                                         })))
@@ -54,13 +53,13 @@ public class CraftClient {
                         })));
         return command;
     }
-    public static CalcMessageBuilder execute(Player player, ClientRecipeBook book, RecipeDisplayEntry item, String amount, int steps, RegistryAccess registryManager) {
+    public static CalcMessageBuilder execute(Player player, ClientRecipeBook book, RecipeDisplayEntry item, String amount, int steps) {
         var is = item.craftingRequirements();
         var outputSize = item.display().result().resolveForFirstStack(SlotDisplayContext.fromLevel(player.level())).getCount();
         double inputAmount = Math.floor(CalcCommand.getParsedExpression(player, amount));
         int a = (int) Math.ceil(inputAmount/outputSize);
 
-        HashMap<String, Map.Entry<ItemStack, Integer>> ingredients = getIngredients(player, book, registryManager, is, a, steps);
+        HashMap<String, Map.Entry<ItemStack, Integer>> ingredients = getIngredients(player, book, is, a, steps);
         CalcMessageBuilder messageBuilder = new CalcMessageBuilder()
                 .addFromArray(new String[] {"Ingredients to craft ", "input", " ", "input", ": \n"}, new String[] {nf.format(inputAmount), item.display().result().resolveForFirstStack(SlotDisplayContext.fromLevel(player.level())).getItemName().getString()}, new String[] {});
 
@@ -89,7 +88,7 @@ public class CraftClient {
 
         return messageBuilder;
     }
-    static HashMap<String, Map.Entry<ItemStack, Integer>> getIngredients(Player player, ClientRecipeBook book, RegistryAccess registryManager, Optional<List<Ingredient>> is, int amount_needed, int steps) {
+    static HashMap<String, Map.Entry<ItemStack, Integer>> getIngredients(Player player, ClientRecipeBook book, Optional<List<Ingredient>> is, int amount_needed, int steps) {
         HashMap<String, Map.Entry<ItemStack, Integer>> ingredients = new HashMap<String, Map.Entry<ItemStack, Integer>>();
         //    CalcMod.LOGGER.info("Step"+steps+is.get(0).getMatchingStacks()[0].getName().getString());
         for (Ingredient ingredient : is.get()) {
@@ -134,7 +133,7 @@ public class CraftClient {
                         String id = BuiltInRegistries.ITEM.getKey(i.display().result().resolveForStacks(SlotDisplayContext.fromLevel(player.level())).get(0).getItem()).toString();
                         return id.equals(ing_id.toString());                    }).findFirst().get();
                     Optional<List<Ingredient>> sis = recipeDisplayEntry.craftingRequirements();
-                    HashMap<String, Map.Entry<ItemStack, Integer>> sub_ingredients = getIngredients(player, book, registryManager, sis, (int) Math.ceil((double) ingredient.getValue() / (double) recipeDisplayEntry.display().result().resolveForStacks(SlotDisplayContext.fromLevel(player.level())).get(0).getCount()), steps - 1);
+                    HashMap<String, Map.Entry<ItemStack, Integer>> sub_ingredients = getIngredients(player, book, sis, (int) Math.ceil((double) ingredient.getValue() / (double) recipeDisplayEntry.display().result().resolveForStacks(SlotDisplayContext.fromLevel(player.level())).get(0).getCount()), steps - 1);
                     for (String item : sub_ingredients.keySet()) {
                         //   CalcMod.LOGGER.info("Sub ing: "+item);
                         if (ex_ingredients.containsKey(item)) {

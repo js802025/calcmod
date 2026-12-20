@@ -26,10 +26,10 @@
   },
   "license":"MIT",
   "depends": {
-    "fabricloader": ">=0.15.11",
+    "fabricloader": ">=0.20.1",
     "fabric-api": "*",
-    "minecraft": ">=26.1",
-    "java": ">=21"
+    "minecraft": ["26.4", "26.4.1"],
+    "java": ">=25"
   },
   "suggests": {
     "another-mod": "*"
