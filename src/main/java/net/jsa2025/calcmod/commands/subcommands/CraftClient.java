@@ -37,13 +37,13 @@ public class CraftClient {
                                 .then(ClientCommands.literal("depth").then( ClientCommands.argument("level", IntegerArgumentType.integer())
                                         .then(ClientCommands.argument("amount", StringArgumentType.greedyString())
                                                 .executes((ctx) -> {
-                                                    CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), IntegerArgumentType.getInteger(ctx, "level"), ctx.getSource().registryAccess());
+                                                    CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), IntegerArgumentType.getInteger(ctx, "level"), ctx.getSource().getPlayer().registryAccess());
                                                     CalcCommand.sendMessage(ctx.getSource(), message);
                                                     return 1;
                                                 })))
                                 ).then(ClientCommands.argument("amount", StringArgumentType.greedyString())
                                         .executes((ctx) -> {
-                                            CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), 1, ctx.getSource().registryAccess());
+                                            CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), ctx.getSource().getPlayer().getRecipeBook(), CIdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), 1, ctx.getSource().getPlayer().registryAccess());
                                             CalcCommand.sendMessage(ctx.getSource(), message);
                                             return 1;
                                         })))

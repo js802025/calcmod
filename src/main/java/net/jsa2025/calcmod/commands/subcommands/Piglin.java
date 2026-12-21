@@ -8,6 +8,8 @@ import net.jsa2025.calcmod.commands.CalcCommand;
 import net.jsa2025.calcmod.commands.arguments.BarterSuggestionProvider;
 import net.jsa2025.calcmod.commands.arguments.CBarterSuggestionProvider;
 import net.jsa2025.calcmod.utils.CalcMessageBuilder;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
@@ -53,8 +55,8 @@ public class Piglin {
         command
                 .then(Commands.literal("barter")
                         .then(Commands.literal("toitem")
-                        .then(Commands.argument("gold", StringArgumentType.string())
-                                .then(Commands.argument("item", StringArgumentType.string()).suggests(new BarterSuggestionProvider())
+                        .then(Commands.argument("gold", StringArgument.string())
+                                .then(Commands.argument("item", StringArgument.string()).suggests(SuggestionProviders.serverOnly(BarterSuggestionProvider::suggestServer))
                                         .executes((ctx) -> {
                                             String gold = StringArgumentType.getString(ctx, "gold");
                                             String item = StringArgumentType.getString(ctx, "item");
@@ -63,8 +65,8 @@ public class Piglin {
                                             return 1;
                                         }))))
                         .then(Commands.literal("togold")
-                                .then(Commands.argument("numberofitems", StringArgumentType.string())
-                                        .then(Commands.argument("item", StringArgumentType.string()).suggests(new BarterSuggestionProvider())
+                                .then(Commands.argument("numberofitems", StringArgument.string())
+                                        .then(Commands.argument("item", StringArgument.string()).suggests(SuggestionProviders.serverOnly(BarterSuggestionProvider::suggestServer))
                                                 .executes((ctx) -> {
                                                     String gold = StringArgumentType.getString(ctx, "numberofitems");
                                                     String item = StringArgumentType.getString(ctx, "item");

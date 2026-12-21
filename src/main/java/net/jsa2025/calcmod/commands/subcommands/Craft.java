@@ -24,6 +24,9 @@ import net.jsa2025.calcmod.utils.CalcMessageBuilder;
 
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.world.item.ItemStack;
@@ -46,17 +49,17 @@ public class Craft {
 
     
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command, CommandBuildContext registry) {
-        command.then(Commands.literal("craft").then(Commands.argument("item", IdentifierArgument.id()).suggests(new RecipeSuggestionProvider())
-                                .then(Commands.literal("depth").then( Commands.argument("level", IntegerArgumentType.integer())
-                                        .then(Commands.argument("amount", StringArgumentType.greedyString())
+        command.then(Commands.literal("craft").then(Commands.argument("item", IdentifierArgument.id()).suggests(SuggestionProviders.serverOnly(RecipeSuggestionProvider::suggestServer))
+                                .then(Commands.literal("depth").then( Commands.argument("level", IntegerArgument.integer())
+                                        .then(Commands.argument("amount", StringArgument.greedyString())
                                                 .executes((ctx) -> {
-                                                    CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), IdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), IntegerArgumentType.getInteger(ctx, "level"), ctx.getSource().registryAccess());
+                                                    CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), IdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), IntegerArgumentType.getInteger(ctx, "level"), ctx.getSource().getPlayer().registryAccess());
                                                     CalcCommand.sendMessageServer(ctx.getSource(), message);
                                                     return 1;
                                                 })))
-                                ).then(Commands.argument("amount", StringArgumentType.greedyString())
+                                ).then(Commands.argument("amount", StringArgument.greedyString())
                                         .executes((ctx) -> {
-                                            CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), IdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), 1, ctx.getSource().registryAccess());
+                                            CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), IdentifierArgumentType.getRecipeArgument(ctx, "item"), StringArgumentType.getString(ctx, "amount"), 1, ctx.getSource().getPlayer().registryAccess());
                                             CalcCommand.sendMessageServer(ctx.getSource(), message);
                                             return 1;
                                         })))

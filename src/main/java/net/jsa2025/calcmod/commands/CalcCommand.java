@@ -25,6 +25,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
 
+import org.mariuszgromada.math.mxparser.mXparser;
 import org.mariuszgromada.math.mxparser.Expression;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.Commands;
@@ -35,6 +36,7 @@ import org.mariuszgromada.math.mxparser.PrimitiveElement;
 
 
 import java.util.*;
+import java.util.concurrent.*;
 import java.util.function.Supplier;
 
 public class CalcCommand {
@@ -95,7 +97,12 @@ public class CalcCommand {
         dispatcher.register(command);
     }
 
-   
+    private static final ExecutorService CALC_EXECUTOR = Executors.newCachedThreadPool(r -> {
+        Thread t = new Thread(r, "calcmod-eval");
+        t.setDaemon(true);
+        return t;
+    });
+
 
     public static double getParsedExpression(Entity player, String in, Integer... nonstackable) {
         int stackSize;
@@ -166,8 +173,28 @@ public class CalcCommand {
             CalcModLogger.LOGGER.info(parsedCustomFunctions.get(f));
             primitiveElements.add(new Function(parsedCustomFunctions.get(f)));
         }
-        CalcModLogger.LOGGER.info("Parsed "+withVars);
-            return new Expression(withVars, primitiveElements.toArray(new PrimitiveElement[0] )).calculate();
+        String finalWithVars = withVars;
+        Future<Double> future = CALC_EXECUTOR.submit(() -> {
+            mXparser.resetCancelCurrentCalculationFlag();
+            return new Expression(finalWithVars, primitiveElements.toArray(new PrimitiveElement[0])).calculate();
+        }
+        );
+
+        double out = 0;
+        try {
+            out = future.get(200, TimeUnit.MILLISECONDS);
+        } catch (TimeoutException e) {
+            out = Double.POSITIVE_INFINITY;
+            mXparser.cancelCurrentCalculation();
+            future.cancel(true);
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            out = Double.POSITIVE_INFINITY;
+        } catch (ExecutionException e){
+            out = Double.POSITIVE_INFINITY;
+        }
+        return out;
         }
     static boolean contains(String[] array, String value) {
         for (String str : array) {

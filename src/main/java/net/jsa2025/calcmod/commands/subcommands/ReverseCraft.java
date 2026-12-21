@@ -18,6 +18,7 @@ import net.jsa2025.calcmod.commands.arguments.IdentifierArgumentType;
 import net.jsa2025.calcmod.commands.arguments.RecipeSuggestionProvider;
 import net.jsa2025.calcmod.utils.CalcMessageBuilder;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.component.BundleContents;
@@ -41,7 +42,7 @@ public class ReverseCraft {
 
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
-                .then(Commands.literal("craftinv").then(Commands.argument("item", IdentifierArgument.id()).suggests(new RecipeSuggestionProvider()).executes((ctx) -> {
+                .then(Commands.literal("craftinv").then(Commands.argument("item", IdentifierArgument.id()).suggests(SuggestionProviders.serverOnly(RecipeSuggestionProvider::suggestServer)).executes((ctx) -> {
 //                    Identifier id = IdentifierArgument.getId(ctx, "item");
 //                    CalcMod.LOGGER.info("TEST"+ctx.getSource().getServer().getRecipeManager().getRecipes().stream().filter(val -> val.id().identifier().equals(id)).findFirst().get().value());
                     CalcMessageBuilder message = execute(ctx.getSource().getPlayer(), IdentifierArgumentType.getRecipeArgument(ctx, "item"));

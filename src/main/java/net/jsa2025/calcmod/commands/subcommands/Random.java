@@ -15,6 +15,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 
 import net.jsa2025.calcmod.utils.CalcMessageBuilder;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
@@ -47,13 +48,13 @@ public class Random {
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
         .then(Commands.literal("random")
-        .then(Commands.argument("max", StringArgumentType.greedyString()).executes(ctx -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "max"));
+        .then(Commands.argument("max", StringArgument.greedyString()).executes(ctx -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "max"));
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         }))
-        .then(Commands.literal("minmax").then(Commands.argument("min", StringArgumentType.string()).then(Commands.argument("max", StringArgumentType.greedyString()).executes(ctx -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(),  StringArgumentType.getString(ctx, "min"), StringArgumentType.getString(ctx, "max"));
+        .then(Commands.literal("minmax").then(Commands.argument("min", StringArgument.string()).then(Commands.argument("max", StringArgument.greedyString()).executes(ctx -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(),  StringArgument.getString(ctx, "min"), StringArgument.getString(ctx, "max"));
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         }))))

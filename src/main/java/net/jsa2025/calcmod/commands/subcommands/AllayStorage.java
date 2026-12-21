@@ -16,6 +16,7 @@ import java.util.Locale;
 
 
 import net.jsa2025.calcmod.utils.CalcMessageBuilder;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
@@ -40,8 +41,8 @@ public class AllayStorage {
     
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
-        .then(Commands.literal("allaystorage").then(Commands.argument("itemsperhour", StringArgumentType.greedyString()).executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "itemsperhour"));
+        .then(Commands.literal("allaystorage").then(Commands.argument("itemsperhour", StringArgument.greedyString()).executes((ctx) -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "itemsperhour"));
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         })).then(Commands.literal("help").executes((ctx) -> {

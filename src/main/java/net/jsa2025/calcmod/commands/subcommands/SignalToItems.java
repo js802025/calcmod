@@ -12,6 +12,8 @@ import net.jsa2025.calcmod.commands.CalcCommand;
 import net.jsa2025.calcmod.commands.arguments.CContainerSuggestionProvider;
 import net.jsa2025.calcmod.commands.arguments.ContainerSuggestionProvider;
 import net.jsa2025.calcmod.utils.CalcMessageBuilder;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
@@ -50,9 +52,9 @@ public class SignalToItems {
     public static LiteralArgumentBuilder<CommandSourceStack> registerServer(LiteralArgumentBuilder<CommandSourceStack> command) {
         command
         .then(Commands.literal("signaltoitems")
-        .then(Commands.argument("container", StringArgumentType.string()).suggests(new ContainerSuggestionProvider())
-        .then(Commands.argument("signal", StringArgumentType.greedyString()).executes((ctx) -> {
-            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgumentType.getString(ctx, "container"), StringArgumentType.getString(ctx, "signal"));
+        .then(Commands.argument("container", StringArgument.string()).suggests(SuggestionProviders.serverOnly(ContainerSuggestionProvider::suggestServer))
+        .then(Commands.argument("signal", StringArgument.greedyString()).executes((ctx) -> {
+            CalcMessageBuilder message = execute(ctx.getSource().getEntity(), StringArgument.getString(ctx, "container"), StringArgument.getString(ctx, "signal"));
             CalcCommand.sendMessageServer(ctx.getSource(), message);
             return 1;
         }))).then(Commands.literal("help").executes(ctx -> {
